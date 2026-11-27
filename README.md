@@ -8,18 +8,21 @@ Individual-level data cannot be shared and stay in each cohort's secure environm
 Researcher Workbench, FinnGen Sandbox, CDARS, JMDC, NHANES). The scripts below were run inside those environments;
 only the TDC Cox function ships with synthetic data and runs anywhere.
 
+The repository has three folders: `scripts/` (analysis code), `figures/` (code for the figures) and `results/`
+(summary results).
+
 ## Contents
 
 | Path | Manuscript | Runs in |
 |---|---|---|
-| `TDC_Cox.R` | Time-dependent covariate (TDC) Cox screen, Models 1–3 and strata (Figure 2) | anywhere (synthetic data); each cohort |
-| `active_comparator/run_ac_fast.R` | New-user active-comparator Cox models (Figure S2) | each cohort |
-| `meta_analysis/01_meta_analysis.R` | Random-effects (REML) meta-analysis of AOU, UKBB, FinnGen and CDARS; Bonferroni within group | anywhere (cohort-level HRs) |
+| `scripts/TDC_Cox.R` | Time-dependent covariate (TDC) Cox screen, Models 1–3 and strata (Figure 2) | anywhere (synthetic data); each cohort |
+| `scripts/active_comparator/run_ac_fast.R` | New-user active-comparator Cox models (Figure S2) | each cohort |
+| `scripts/meta_analysis/01_meta_analysis.R` | Random-effects (REML) meta-analysis of AOU, UKBB, FinnGen and CDARS; Bonferroni within group | anywhere (cohort-level HRs) |
 | `figures/02_figure2.R` | Figure 2, panels A–E | anywhere (cohort-level HRs) |
-| `negative_controls/nco_cause_specific_finngen.R` | Cause-specific mortality as negative-control outcomes (Figure 3C) | FinnGen Sandbox |
+| `scripts/negative_controls/nco_cause_specific_finngen.R` | Cause-specific mortality as negative-control outcomes (Figure 3C) | FinnGen Sandbox |
 | `figures/plot_cause_specific.R` | Figure 3C forest plot | anywhere (summary table) |
-| `target_trial_emulation/aou/vzv_tte_aou.ipynb` | VZV vaccine target trial emulation vs matched unvaccinated (Figure S3, S4A) | All of Us Workbench |
-| `target_trial_emulation/aou/vzv_tte_aou_ac.ipynb` + `vzv_tte_aou_ac_models.R` | VZV vaccine vs pneumococcal or Td/Tdap vaccine recipients (Figure S3, S4B–C) | All of Us Workbench |
+| `scripts/target_trial_emulation/aou/vzv_tte_aou.ipynb` | VZV vaccine target trial emulation vs matched unvaccinated (Figure S3, S4A) | All of Us Workbench |
+| `scripts/target_trial_emulation/aou/vzv_tte_aou_ac.ipynb` + `vzv_tte_aou_ac_models.R` | VZV vaccine vs pneumococcal or Td/Tdap vaccine recipients (Figure S3, S4B–C) | All of Us Workbench |
 
 ## TDC Cox model
 
@@ -33,10 +36,10 @@ as exposed (`survival::tmerge`). Set `MIN_DEATHS = 15` for real data.
 ## Meta-analysis and Figure 2
 
 ```
-Rscript meta_analysis/01_meta_analysis.R ResultsByCohort.csv MetaAnalysis_recomputed.csv
-Rscript figures/02_figure2.R ResultsByCohort.csv MetaAnalysis_recomputed.csv Figure2.pdf
+Rscript scripts/meta_analysis/01_meta_analysis.R results/ResultsByCohort.csv MetaAnalysis_recomputed.csv
+Rscript figures/02_figure2.R results/ResultsByCohort.csv MetaAnalysis_recomputed.csv Figure2.pdf
 ```
-`ResultsByCohort.csv` holds the cohort-level output of `TDC_Cox.R` (`drug, HR, conf.low, conf.high, p.value, p.adj,
+`results/ResultsByCohort.csv` holds the cohort-level output of `scripts/TDC_Cox.R` (`drug, HR, conf.low, conf.high, p.value, p.adj,
 Group, Bio`).
 
 ## Target trial emulation (All of Us)
